@@ -174,40 +174,29 @@
   --amber-dark: #757575;
 }
 
-/* Guarantee zero color leakage (SVG sprites, hardcoded module accents, etc.) in mono theme,
-   while allowing subtle sage green feedback on correct answers! */
-[data-theme='mono'] svg,
+/* Guarantee zero color leakage anywhere in mono theme (without setting filter on .app-shell,
+   so fixed-position .bottom-nav stays anchored to the viewport). */
 [data-theme='mono'] .app-shell > header,
+[data-theme='mono'] .app-shell > main,
 [data-theme='mono'] .app-shell > nav,
-[data-theme='mono'] .menu-sheet,
-[data-theme='mono'] .quest-card,
-[data-theme='mono'] .realm-card,
-[data-theme='mono'] .realm-header,
-[data-theme='mono'] .roadmap-node,
-[data-theme='mono'] .trick-card,
-[data-theme='mono'] .monster-bar,
-[data-theme='mono'] .badge,
-[data-theme='mono'] .ref-table td {
+[data-theme='mono'] .menu-backdrop,
+[data-theme='mono'] .splash-overlay {
   filter: grayscale(100%) contrast(1.04);
 }
 
 [data-theme='mono'] .question-box.flash-ok {
-  border-color: #6fb38a;
-  background: #14211a;
+  border-color: #f5f5f5;
+  background: #222222;
 }
 
 [data-theme='mono'] .choice-btn.correct {
-  background: #2b4737;
-  border-color: #7ec89b;
-  color: #ecfff3;
+  background: #f5f5f5;
+  border-color: #ffffff;
+  color: #0a0a0a;
 }
 
 [data-theme='mono'] .feedback-line[data-feedback='ok'] {
-  color: #82cca0 !important;
-}
-
-[data-theme='mono'] .splash-overlay {
-  filter: grayscale(100%) contrast(1.06);
+  color: #f5f5f5 !important;
 }
 
 /* Splash / Open Boot Animation (GPU-composited, 60-120fps) */

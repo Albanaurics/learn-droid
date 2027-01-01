@@ -179,7 +179,7 @@ export const GameArena: React.FC<GameArenaProps> = ({
 
   const useKeypad = options.inputMode === 'keypad' && Boolean(question.allowKeypad);
   const timerPct = isTimed ? Math.max(0, Math.round((timeLeft / options.durationSec) * 100)) : 100;
-  const timerColor = timerPct > 45 ? '#38ef7d' : timerPct > 20 ? '#ffd93d' : '#ff4d6d';
+  const timerColor = timerPct > 45 ? 'var(--emerald)' : timerPct > 20 ? 'var(--gold)' : 'var(--ruby)';
 
   if (gameOver) {
     const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
