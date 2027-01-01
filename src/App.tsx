@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playClick } from './audio/sfx';
 import { CodexScreen } from './components/CodexScreen';
 import { GameArena } from './components/GameArena';
@@ -212,11 +212,13 @@ export function App() {
     saveProgress(fresh);
   };
 
+  const handleSplashDone = useCallback(() => setShowSplash(false), []);
+
   const showBottomNav = view === 'tabs';
 
   return (
     <div className="app-viewport">
-      {showSplash && <SplashScreen avatar={progress.avatar} onDone={() => setShowSplash(false)} />}
+      {showSplash && <SplashScreen avatar={progress.avatar} onDone={handleSplashDone} />}
       <div className={`app-shell ${progress.scanlinesEnabled ? 'scanlines' : ''}`}>
         {/* Minimal Pixel HUD Header */}
         <header className="hud-header">

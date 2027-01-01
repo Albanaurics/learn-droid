@@ -420,6 +420,13 @@ function genAlphaQuestion(difficulty: Difficulty): Question {
   }
 
   if (mode === 'rev') {
+    const revSet = new Set<number>([revPos]);
+    const offsets = shuffle([-3, -2, -1, 1, 2, 3, 4, -4]);
+    for (const d of offsets) {
+      if (revSet.size >= 4) break;
+      const cand = revPos + d;
+      if (cand >= 1 && cand <= 26) revSet.add(cand);
+    }
     return {
       id: `alp-${Date.now()}-${Math.random()}`,
       moduleId: 'alpha',
@@ -427,9 +434,7 @@ function genAlphaQuestion(difficulty: Difficulty): Question {
       prompt: `${ch} from Z = ?`,
       subtext: 'Z = 1, Y = 2 … A = 26',
       answer: String(revPos),
-      choices: buildNumericChoices(revPos, 3).filter((c) => Number(c) >= 1 && Number(c) <= 26).length === 4
-        ? buildNumericChoices(revPos, 3)
-        : shuffle(Array.from(new Set([String(revPos), String(pos), String(((revPos + 1) % 26) + 1), String(((revPos + 3) % 26) + 1)]))),
+      choices: shuffle(Array.from(revSet).map(String)),
       explanation: `27 − ${ch}(${pos}) = ${revPos}`,
       allowKeypad: true,
     };

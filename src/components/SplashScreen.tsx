@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { AvatarId } from '../types';
 import { HeroAvatar } from './PixelSprites';
 
@@ -9,6 +9,7 @@ interface SplashScreenProps {
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ avatar = 'droid', onDone }) => {
   const [leaving, setLeaving] = useState(false);
+  const skipTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const leaveTimer = window.setTimeout(() => setLeaving(true), 920);
@@ -16,13 +17,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ avatar = 'droid', on
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
+      if (skipTimerRef.current) window.clearTimeout(skipTimerRef.current);
     };
   }, [onDone]);
 
   const skip = () => {
     if (!leaving) {
       setLeaving(true);
-      window.setTimeout(onDone, 220);
+      skipTimerRef.current = window.setTimeout(onDone, 220);
     }
   };
 

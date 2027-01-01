@@ -34,6 +34,12 @@ export const RoadmapScreen: React.FC<RoadmapScreenProps> = ({ progress, onComple
   const [leveledUp, setLeveledUp] = useState(false);
   const timerRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const stages = track === 'math' ? ROADMAP_STAGES : REASONING_ROADMAP_STAGES;
 
   const totalStars = useMemo(
