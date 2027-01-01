@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#12101f" />
+    <meta
+      name="description"
+      content="Learn Droid — Retro 8-bit pixel RPG math trainer for competitive exams."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('learn_droid_progress_v1');
+          var saved = raw ? JSON.parse(raw) : {};
+          var theme = saved.theme || 'dungeon';
+          var font = saved.font || 'modern';
+          var uiStyle = saved.uiStyle || 'modern';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-font', font);
+          document.documentElement.setAttribute('data-ui', uiStyle);
+          var colors = {
+            dungeon: '#0b0916',
+            gameboy: '#0b260b',
+            sunset: '#11061f',
+            pastel: '#1a1824',
+            cozy: '#1e1612',
+            mono: '#070707'
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && colors[theme]) meta.setAttribute('content', colors[theme]);
+        } catch (e) {}
+      })();
+    </script>
+    <title>Learn Droid — Pixel Math RPG</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

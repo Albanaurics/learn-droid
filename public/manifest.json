@@ -1,0 +1,18 @@
+{
+  "name": "Learn Droid — Pixel Math RPG",
+  "short_name": "Learn Droid",
+  "description": "Retro 8-bit pixel RPG math trainer for competitive exams: fast calculation, multiplication tables, percentage-to-fraction, squares/cubes, and divisibility.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12101f",
+  "theme_color": "#12101f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
